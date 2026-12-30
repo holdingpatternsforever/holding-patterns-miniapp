@@ -1,0 +1,15 @@
+{
+  "miniapp": {
+    "version": "1",
+    "name": "Holding Patterns",
+    "iconUrl": "https://mini.holdingpatterns.xyz/media/logo_64.png",
+    "homeUrl": "https://mini.holdingpatterns.xyz/",
+    "imageUrl": "https://mini.holdingpatterns.xyz/media/social_card.jpg",
+    "buttonTitle": "Find your airport",
+    "splashImageUrl": "https://mini.holdingpatterns.xyz/media/logo_64.png",
+    "splashBackgroundColor": "#070a1f",
+    "description": "Find one of 3,235 airports and watch its Holding Pattern.",
+    "primaryCategory": "art-creativity",
+    "tags": ["art", "airports", "collectibles"]
+  }
+}
