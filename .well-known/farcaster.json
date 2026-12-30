@@ -1,4 +1,9 @@
 {
+  "accountAssociation": {
+    "header": "eyJmaWQiOjEwNTkwNzUsInR5cGUiOiJjdXN0b2R5Iiwia2V5IjoiMHhmNmY3NDk3ZGQ4ZDI1MzdiNzUyMTZFNzhEREVGREVlMURkYjhGMEI3In0",
+    "payload": "eyJkb21haW4iOiJob2xkaW5ncGF0dGVybnoudmVyY2VsLmFwcCJ9",
+    "signature": "21WPSfzt/OZokBr28J3jiG2Je5J68kYnvqV2X7uPIr1Fz5/VvlsDsslA8Nu6fb1H8xcOC54KUmq7ZQewpXPBXBw="
+  },
   "miniapp": {
     "version": "1",
     "name": "Holding Patterns",
