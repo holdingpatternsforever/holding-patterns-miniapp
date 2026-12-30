@@ -14,4 +14,6 @@ Airport shares use `/api/share?airport=CODE` to serve a Farcaster card with that
 
 The home screen also contains eight live drawing examples and the mint schedule published on the official website. Keep the dates, limits, prices, and allowlist link in `index.html` and `app.js` aligned with that site when launch plans change. The countdown reflects scheduled phase times; OpenSea determines actual mint availability.
 
+External links use Farcaster's `openUrl` action inside a Mini App and remain ordinary links in a browser. The collection site and OpenSea disallow cross-origin iframe embedding, so the host client controls how those destinations appear.
+
 For local testing, run `python -m http.server 8000` from this folder and open `http://localhost:8000`.

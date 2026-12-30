@@ -33,7 +33,27 @@ $('query').addEventListener('keydown',e=>{if(e.key==='Enter'){$('matches').query
 $('go').onclick=()=>{const first=$('matches').querySelector('button');if(first)first.click();else search();};
 $('share').onclick=async()=>{if(!selected)return;const text=`I found ${selected[2]} (${selected[1] || selected[0]}) in Holding Patterns ✈️ Find your airport:`;const url=`${location.origin}/api/share?airport=${encodeURIComponent(selected[0])}`;try{if(window.miniapp?.sdk?.actions?.composeCast)await window.miniapp.sdk.actions.composeCast({text,embeds:[url]});else if(navigator.share)await navigator.share({text,url});else await navigator.clipboard.writeText(`${text} ${url}`);}catch{}};
 fetch('data/airports.json').then(r=>{if(!r.ok)throw Error('Airport list unavailable');return r.json();}).then(data=>{airports=data;$('status').textContent=`Search ${data.length.toLocaleString()} airports.`;const code=new URLSearchParams(location.search).get('airport');if(code){const r=data.find(r=>r[0].toUpperCase()===code.toUpperCase()||r[1].toUpperCase()===code.toUpperCase());if(r)select(r);}}).catch(()=>$('status').textContent='Flight board unavailable. Please try again.');
-window.addEventListener('load',()=>{try{window.miniapp?.sdk?.actions?.ready();}catch{}});
+let inFarcaster = false;
+window.addEventListener('load',async()=>{
+  const sdk = window.miniapp?.sdk;
+  if (!sdk) return;
+  try {
+    await sdk.actions.ready();
+    inFarcaster = await sdk.isInMiniApp();
+  } catch { inFarcaster = false; }
+});
+
+// Ask the Farcaster host to handle external destinations. Ordinary browsers keep native links.
+document.addEventListener('click',async event=>{
+  const link = event.target.closest('a[href^="https://"]');
+  if (!link || !inFarcaster) return;
+  event.preventDefault();
+  try {
+    await window.miniapp.sdk.actions.openUrl({url:link.href});
+  } catch {
+    window.location.href = link.href;
+  }
+});
 
 // A short flight board of the eight animations included in the site.
 const exampleNames = {KBOS:'BOS · Boston',EHAM:'AMS · Amsterdam',VQPR:'PBH · Paro',KSFO:'SFO · San Francisco',LTFM:'IST · Istanbul',SAWH:'USH · Ushuaia',KJFK:'JFK · New York',LXGB:'GIB · Gibraltar'};
