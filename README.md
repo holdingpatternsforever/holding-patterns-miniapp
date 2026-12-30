@@ -10,4 +10,6 @@ The owner must sign the deployed domain using the [Farcaster manifest tool](http
 
 The OpenSea link currently opens the collection overview. Replace it with the exact drop URL when OpenSea publishes the mint. Searching an airport previews art; it does not reserve that airport, since mint assignments are random.
 
+Airport shares use `/api/share?airport=CODE` to serve a Farcaster card with that airport's 600 × 400 image, then launch `/?airport=CODE`. The in-app preview loads the full 720 × 720 artwork from the official Holding Patterns site, with a local thumbnail fallback.
+
 For local testing, run `python -m http.server 8000` from this folder and open `http://localhost:8000`.

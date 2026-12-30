@@ -15,7 +15,7 @@ function select(r) {
   const isLive = live.has(r[0]);
   $('animation').hidden = !isLive; $('still').hidden = isLive;
   $('animation').src = isLive ? `media/live/${encodeURIComponent(r[0])}.html` : 'about:blank';
-  $('still').src = isLive ? '' : `thumbs/${encodeURIComponent(r[0])}.jpg`;
+  $('still').src = isLive ? '' : `https://www.holdingpatterns.xyz/previews/${encodeURIComponent(r[0])}.jpg`;
   $('still').onerror = () => { $('still').onerror = null; $('still').src = `thumbs/${encodeURIComponent(r[0])}.jpg`; };
   $('stage-note').textContent = isLive ? 'LIVE ANIMATION · TAP TO REDRAW' : 'AIRPORT ART PREVIEW';
   $('ticket').scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -31,6 +31,6 @@ function search() {
 $('query').addEventListener('input',search);
 $('query').addEventListener('keydown',e=>{if(e.key==='Enter'){$('matches').querySelector('button')?.click();e.preventDefault();}});
 $('go').onclick=()=>{const first=$('matches').querySelector('button');if(first)first.click();else search();};
-$('share').onclick=async()=>{if(!selected)return;const text=`I found ${selected[2]} (${selected[1] || selected[0]}) in Holding Patterns ✈️ Find your airport:`;const url=`${location.origin}${location.pathname}?airport=${encodeURIComponent(selected[0])}`;try{if(window.miniapp?.sdk?.actions?.composeCast)await window.miniapp.sdk.actions.composeCast({text,embeds:[url]});else if(navigator.share)await navigator.share({text,url});else await navigator.clipboard.writeText(`${text} ${url}`);}catch{}};
+$('share').onclick=async()=>{if(!selected)return;const text=`I found ${selected[2]} (${selected[1] || selected[0]}) in Holding Patterns ✈️ Find your airport:`;const url=`${location.origin}/api/share?airport=${encodeURIComponent(selected[0])}`;try{if(window.miniapp?.sdk?.actions?.composeCast)await window.miniapp.sdk.actions.composeCast({text,embeds:[url]});else if(navigator.share)await navigator.share({text,url});else await navigator.clipboard.writeText(`${text} ${url}`);}catch{}};
 fetch('data/airports.json').then(r=>{if(!r.ok)throw Error('Airport list unavailable');return r.json();}).then(data=>{airports=data;$('status').textContent=`Search ${data.length.toLocaleString()} airports.`;const code=new URLSearchParams(location.search).get('airport');if(code){const r=data.find(r=>r[0].toUpperCase()===code.toUpperCase()||r[1].toUpperCase()===code.toUpperCase());if(r)select(r);}}).catch(()=>$('status').textContent='Flight board unavailable. Please try again.');
 window.addEventListener('load',()=>{try{window.miniapp?.sdk?.actions?.ready();}catch{}});
