@@ -12,4 +12,6 @@ The OpenSea link currently opens the collection overview. Replace it with the ex
 
 Airport shares use `/api/share?airport=CODE` to serve a Farcaster card with that airport's 600 × 400 image, then launch `/?airport=CODE`. The in-app preview loads the full 720 × 720 artwork from the official Holding Patterns site, with a local thumbnail fallback.
 
+The home screen also contains eight live drawing examples and the mint schedule published on the official website. Keep the dates, limits, prices, and allowlist link in `index.html` and `app.js` aligned with that site when launch plans change. The countdown reflects scheduled phase times; OpenSea determines actual mint availability.
+
 For local testing, run `python -m http.server 8000` from this folder and open `http://localhost:8000`.
