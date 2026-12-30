@@ -4,7 +4,7 @@ Standalone static site for **Find your airport**. Search the 3,235-airport index
 
 ## Deploy as a separate project
 
-Create a new GitHub repository from this folder, then deploy the repository root as a static site. The planned domain in the manifest and share card is `mini.holdingpatterns.xyz`. Point that domain to the deployment or change every occurrence of it in `index.html` and `.well-known/farcaster.json` before publishing.
+Deploy this repository root as the `holdingpatternz` Vercel project. The manifest and share card use `holdingpatternz.vercel.app`.
 
 The owner must sign the deployed domain using the [Farcaster manifest tool](https://farcaster.xyz/~/developers/mini-apps/manifest) and add its `accountAssociation` object to `.well-known/farcaster.json`. Validate the deployed manifest and cast preview. The signing step requires the owner's Farcaster account.
 
