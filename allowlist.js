@@ -114,20 +114,37 @@
       const { token } = await sdk.quickAuth.getToken();
       if (!pending || Date.now() - pending.at > 25 * 60 * 1000) await getNonce();
       const n = pending; pending = null;
-      msg("Running the bot check. This takes a few seconds…");
-      const work = await solve(`${n.nonce}:${account.toLowerCase()}:`, n.difficulty);
-      msg("Asking your wallet to sign. It's free and sends no transaction…");
+      // Sign first, while the wallet session is fresh. Farcaster's wallet sometimes
+      // shows the prompt but returns an error instead of the signature (a known
+      // Farcaster bug), so retry with a fresh provider and both message forms.
       const text = ["Holding Patterns allowlist", "", `Wallet: ${account}`, `Nonce: ${n.nonce}`, `Issued: ${n.issued}`, "",
         "Signing is free. It proves you own this wallet and does not send a transaction."].join("\n");
       const hex = "0x" + Array.from(new TextEncoder().encode(text), b => b.toString(16).padStart(2, "0")).join("");
-      let signature;
-      try { signature = await provider.request({ method: "personal_sign", params: [hex, account] }); }
-      catch (e) { throw new Error(e && e.code === 4001 ? "You cancelled the signature. Nothing was sent." : "The wallet didn't sign. Please try again."); }
+      let signature = "";
+      for (let attempt = 1; attempt <= 3 && !signature; attempt++) {
+        msg(attempt === 1 ? "Asking your wallet to sign. It's free and sends no transaction…" : `Your wallet didn't return a signature. Trying again (${attempt} of 3)…`);
+        try {
+          if (attempt > 1) {
+            await new Promise(r => setTimeout(r, 1200));
+            provider = await sdk.wallet.getEthereumProvider();
+            const [a2] = await provider.request({ method: "eth_requestAccounts" });
+            if (a2 && a2.toLowerCase() !== account.toLowerCase()) throw Object.assign(new Error("switched"), { switched: true });
+          }
+          const s = await provider.request({ method: "personal_sign", params: [attempt === 2 ? text : hex, account] });
+          if (typeof s === "string" && /^0x[0-9a-fA-F]{130,}$/.test(s)) signature = s;
+        } catch (e) {
+          if (e && e.code === 4001) throw new Error("You cancelled the signature. Nothing was sent.");
+          if (e && e.switched) throw new Error("Your Farcaster wallet changed accounts. Please reopen the mini app and try again.");
+        }
+      }
+      if (!signature) msg("Your wallet didn't sign, so we'll confirm it through your Farcaster account instead…");
+      msg("Running the bot check. This takes a few seconds…");
+      const work = await solve(`${n.nonce}:${account.toLowerCase()}:`, n.difficulty);
       const wait = n.at + 21000 - Date.now();
       if (wait > 0) { msg("Almost there…"); await new Promise(r => setTimeout(r, wait)); }
       msg("Checking…");
       const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
-        wallet: account, nonce: n.nonce, work, signature, fcToken: token,
+        wallet: account, nonce: n.nonce, work, ...(signature ? { signature } : {}), fcToken: token,
         airport: $("al-airport").value.trim(), reason: $("al-reason").value.trim(),
         handle: user && user.username ? "@" + user.username : "", discord: $("al-discord").value.trim(),
         website: $("al-website").value }) });
