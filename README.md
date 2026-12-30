@@ -19,3 +19,11 @@ External links use Farcaster's `openUrl` action inside a Mini App and remain ord
 The About and FAQ sections summarize the official site's collector information. The three-round Control Tower trivia uses the bundled airport data; answers about geography, palette, and runway count are generated in the browser.
 
 For local testing, run `python -m http.server 8000` from this folder and open `http://localhost:8000`.
+
+## Allowlist sign-up
+
+The mini app has its own allowlist form (`allowlist.js`) that writes to the same list as the website, through `https://www.holdingpatterns.xyz/api/allowlist`. That API allows this mini app's origin (CORS) and checks everything it checks for the website: the proof-of-work bot check, a free wallet signature, the written answer, the airport code and the per-connection limits.
+
+Inside Farcaster, people sign with their Farcaster wallet, and a Quick Auth token (`sdk.quickAuth.getToken()`, issued for `holdingpatternz.vercel.app`) proves their Farcaster account, so each account joins once. Their Farcaster username fills the handle. Anyone who wants to use a different wallet, such as the one they mint with on OpenSea, can open the website's form, which gets their handle filled in. Outside Farcaster the section points to the website.
+
+If the mini app moves to another domain, add it to `ALLOWLIST_ORIGINS` (with `https://`) and `ALLOWLIST_FC_DOMAINS` (without) in the website's Vercel settings.

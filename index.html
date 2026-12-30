@@ -14,11 +14,12 @@
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@farcaster/miniapp-sdk/dist/index.min.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="allowlist.js" defer></script>
 </head>
 <body>
 <main>
   <header><img src="media/logo_64.png" alt=""><span>HOLDING<br>PATTERNS</span><a href="https://www.holdingpatterns.xyz/" target="_blank" rel="noopener">Full site ↗</a></header>
-  <nav class="jump-nav" aria-label="Explore this app"><a href="#watch">Watch</a><a href="#about">About</a><a href="#trivia">Trivia</a><a href="#mint">Mint</a><a href="#faq">FAQ</a></nav>
+  <nav class="jump-nav" aria-label="Explore this app"><a href="#allowlist">Allowlist</a><a href="#watch">Watch</a><a href="#about">About</a><a href="#trivia">Trivia</a><a href="#mint">Mint</a><a href="#faq">FAQ</a></nav>
   <section class="hero" aria-labelledby="hero-title">
     <div class="eyebrow">YOUR NEXT DEPARTURE · 01 / 3,235</div>
     <h1 id="hero-title">Find your<br><em>airport.</em></h1>
@@ -64,14 +65,43 @@
     <div class="mint-state" id="mint-state" role="status">Checking departure board…</div>
     <div class="mint-grid"><div><small>ALLOWLIST · 750 SPOTS</small><strong>0.003 ETH</strong><span>Up to 2 per wallet</span><span>Jan 1 · 11:11 AM ET</span></div><div><small>PUBLIC MINT</small><strong>0.0042 ETH</strong><span>Up to 10 per wallet</span><span>Jan 3 · 1:23 PM ET</span></div></div>
     <p class="mint-note">Public mint is scheduled through Jan 31 at 1:23 PM ET, unless sold out. Check the official site and OpenSea for current eligibility and availability.</p>
-    <div class="actions"><a class="primary" id="mint-link" href="https://opensea.io/collection/holding-patterns/overview" target="_blank" rel="noopener">Explore mint on OpenSea ↗</a><a class="secondary" href="https://www.holdingpatterns.xyz/#allowlist" target="_blank" rel="noopener">Join the allowlist ↗</a></div>
+    <div class="actions"><a class="primary" id="mint-link" href="https://opensea.io/collection/holding-patterns/overview" target="_blank" rel="noopener">Explore mint on OpenSea ↗</a><a class="secondary" href="#allowlist">Join the allowlist</a></div>
+  </section>
+  <section class="allowlist" id="allowlist" aria-labelledby="al-title">
+    <div class="section-top"><span class="eyebrow">CLEARED FOR BOARDING · 06</span><span class="pill">750 SPOTS</span></div>
+    <h2 id="al-title">Join the<br><em>allowlist.</em></h2>
+    <p>Allowlist wallets mint up to 2 at 0.003 ETH from Friday, January 1 at 11:11 AM ET, before the public mint. Sign-up closes Sunday, January 3 at 8 AM ET. It's one list with the website, so join here or there, once.</p>
+    <div class="al-card" id="al-card">
+      <div><small id="al-spots">Checking spots…</small><div class="al-meter"><i id="al-meter"></i></div></div>
+      <div id="al-form" hidden>
+        <p class="al-who" id="al-who" hidden></p>
+        <button type="button" class="al-btn" id="al-connect">Use my Farcaster wallet</button>
+        <div class="al-wallet" id="al-wallet" hidden><span class="dot"></span><span id="al-addr"></span></div>
+        <p class="al-hint">This wallet goes on the allowlist, so it must be one you can mint with on OpenSea. <button type="button" class="al-link" id="al-other">Use another wallet on the website</button></p>
+        <label for="al-airport">Home airport code</label>
+        <input id="al-airport" maxlength="4" autocomplete="off" placeholder="BOS">
+        <label for="al-reason">Why do you want to mint Holding Patterns? <small>(100 to 1,000 characters)</small></label>
+        <textarea id="al-reason" maxlength="1000" placeholder="Tell us about the airport you'd pick and where the piece would go."></textarea>
+        <small class="al-count" id="al-count">0 of 100 characters</small>
+        <label for="al-discord">Discord <small>(optional)</small></label>
+        <input id="al-discord" maxlength="40" autocomplete="off" placeholder="yourname">
+        <div class="al-hp" aria-hidden="true"><label for="al-website">Website</label><input id="al-website" tabindex="-1" autocomplete="off"></div>
+        <button type="button" class="al-btn" id="al-join" disabled>Sign and join</button>
+        <p class="al-fine">Signing is free and sends no transaction. Your Farcaster account is confirmed so each account joins once. By joining you agree to the <a href="https://www.holdingpatterns.xyz/terms.html" target="_blank" rel="noopener">Terms</a> and <a href="https://www.holdingpatterns.xyz/privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.</p>
+      </div>
+      <div id="al-browser" hidden>
+        <p class="al-fine">Open this in Farcaster to join with your Farcaster account, or join on the website with any wallet.</p>
+        <button type="button" class="al-btn" id="al-web">Join on the website</button>
+      </div>
+      <p class="al-msg" id="al-msg" role="status" aria-live="polite"></p>
+    </div>
   </section>
   <section class="faq" id="faq" aria-labelledby="faq-title">
-    <span class="eyebrow">FLIGHT DESK · 06</span>
+    <span class="eyebrow">FLIGHT DESK · 07</span>
     <h2 id="faq-title">Good to know.</h2>
     <details><summary>What is Holding Patterns?</summary><p>3,235 pieces of generative art, one for each airport in the collection. Real runways, radio beacons, and nearby airfields set the geometry. Generated arrivals draw the pattern.</p></details>
     <details><summary>Can I mint a specific airport?</summary><p>No. Airport assignments are random and stay hidden until the reveal after mint. Search here to preview an airport; the search does not reserve it.</p></details>
-    <details><summary>How do I join the allowlist?</summary><p>Use the form on the official website. Connect your wallet and sign a free message; signing sends no transaction. There are 750 spots, and signup is scheduled to close January 3 at 8 AM ET or when full.</p></details>
+    <details><summary>How do I join the allowlist?</summary><p>Right here in the mini app with your Farcaster wallet, or on the official website with any wallet. It's the same list, one spot per wallet and per Farcaster account. Signing is free and sends no transaction. There are 750 spots, and sign-up closes January 3 at 8 AM ET or when full.</p></details>
     <details><summary>What do I receive?</summary><p>A still image and an animation of your airport. The animation starts with a bare field, draws arriving tracks, and keeps flying. The official site says both are stored on IPFS.</p></details>
     <details><summary>Are these real flights?</summary><p>No. Airport data comes from OurAirports. Traffic, holding stacks, weather, and flight figures are generated art, not live traffic or navigation guidance.</p></details>
     <details><summary>What does minting cost?</summary><p>Allowlist: 0.003 ETH each, up to 2 per wallet. Public: 0.0042 ETH each, up to 10 per wallet. Network gas is extra. Check OpenSea for current availability.</p></details>
