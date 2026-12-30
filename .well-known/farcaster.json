@@ -10,15 +10,28 @@
     "iconUrl": "https://holdingpatternz.vercel.app/media/app_icon_1024.png",
     "homeUrl": "https://holdingpatternz.vercel.app/",
     "imageUrl": "https://holdingpatternz.vercel.app/media/social_card.jpg",
-    "buttonTitle": "Find your airport",
+    "buttonTitle": "Holding Patterns",
     "splashImageUrl": "https://holdingpatternz.vercel.app/media/splash_200.png",
     "splashBackgroundColor": "#070a1f",
-    "description": "Find one of 3,235 airports and watch its Holding Pattern.",
+    "description": "Find your airport among 3,235, watch its piece draw itself, and join the allowlist for the Holding Patterns mint on Ethereum.",
     "primaryCategory": "art-creativity",
     "tags": [
       "art",
       "airports",
-      "collectibles"
-    ]
+      "generative",
+      "nft",
+      "aviation"
+    ],
+    "subtitle": "Airports drawn by arrivals",
+    "tagline": "Find your airport",
+    "heroImageUrl": "https://holdingpatternz.vercel.app/media/social_card.jpg",
+    "screenshotUrls": [
+      "https://holdingpatternz.vercel.app/media/screens/1_find.jpg",
+      "https://holdingpatternz.vercel.app/media/screens/2_watch.jpg",
+      "https://holdingpatternz.vercel.app/media/screens/3_allowlist.jpg"
+    ],
+    "ogTitle": "Holding Patterns",
+    "ogDescription": "Find your airport among 3,235 and watch it draw itself. Generative art on Ethereum.",
+    "ogImageUrl": "https://holdingpatternz.vercel.app/media/social_card.jpg"
   }
 }
