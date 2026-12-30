@@ -1,5 +1,6 @@
 const $ = id => document.getElementById(id);
-const live = new Set(['KBOS','EHAM','VQPR','KSFO','LTFM','SAWH','KJFK','LXGB']);
+// every airport that draws itself before the reveal (same 49 as the website)
+const live = new Set(["KBOS", "EHAM", "VQPR", "KSFO", "LTFM", "SAWH", "KJFK", "LXGB", "HALA", "MMMM", "KIAH", "LFPG", "KMDW", "UUEE", "VHHH", "EDDK", "DNSO", "RJOT", "DAAV", "PLCH", "SLLP", "ZULS", "VIAR", "SLOR", "VTUK", "YBDV", "SPTU", "YLRE", "SBRP", "YHUG", "YPMH", "GMTN", "SCCI", "YSSY", "KMEM", "HLMS", "HECA", "KCOS", "CYSK", "KMKE", "KDEN", "CYYZ", "KATL", "KORD", "KDFW", "PHNL", "KDTW", "LLBG", "RJCM"]);
 let airports = [], selected = null;
 const display = r => `${r[1] || r[0]} · ${r[2]}`;
 function select(r) {
@@ -55,7 +56,7 @@ document.addEventListener('click',async event=>{
   }
 });
 
-// A short flight board of the eight animations included in the site.
+// A short flight board of eight favourites; search reaches all 49 live airports.
 const exampleNames = {KBOS:'BOS · Boston',EHAM:'AMS · Amsterdam',VQPR:'PBH · Paro',KSFO:'SFO · San Francisco',LTFM:'IST · Istanbul',SAWH:'USH · Ushuaia',KJFK:'JFK · New York',LXGB:'GIB · Gibraltar'};
 const picks = $('example-picks');
 for (const [ident,label] of Object.entries(exampleNames)) {
@@ -83,6 +84,15 @@ const phases = [
 function updateMintBoard() {
   const now = Date.now();
   const next = phases.find(phase => phase.at > now);
+  const liveNow = [{at:phases[0].at,end:phases[1].at,text:'Allowlist mint is live'},{at:phases[1].at,end:phases[2].at,text:'Public mint is live'}].find(p => now >= p.at && now < p.end);
+  document.body.classList.toggle('minting', !!liveNow);
+  $('mint-link').textContent = liveNow ? 'Mint now on OpenSea ↗' : 'Explore mint on OpenSea ↗';
+  if (liveNow) {
+    const m = Math.ceil(((next ? next.at : liveNow.end) - now) / 60000);
+    const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
+    $('mint-state').textContent = `${liveNow.text} · ${next ? next.text.toLowerCase() : 'ends'} in ${d ? d + 'd ' : ''}${h}h ${mm}m`;
+    return;
+  }
   if (!next) { $('mint-state').textContent = 'Scheduled mint window has ended · check OpenSea'; return; }
   const minutes = Math.ceil((next.at-now)/60000);
   const days = Math.floor(minutes/1440);

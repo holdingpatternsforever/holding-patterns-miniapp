@@ -1,6 +1,6 @@
 # Holding Patterns · Farcaster mini app
 
-Standalone static site for **Find your airport**. Search the 3,235-airport index, view each piece, watch the eight available live animations, and share an airport in a Farcaster cast. Mint and allowlist buttons lead to the existing Holding Patterns site and OpenSea collection.
+Standalone static site for **Find your airport**. Search the 3,235-airport index, view each piece, watch the 49 live animations (the same airports that draw on the website), and share an airport in a Farcaster cast. Mint and allowlist buttons lead to the existing Holding Patterns site and OpenSea collection.
 
 ## Deploy as a separate project
 

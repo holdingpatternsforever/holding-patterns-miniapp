@@ -224,6 +224,8 @@ function fullscreen() {
 }
 addEventListener("dblclick", fullscreen);
 addEventListener("keydown", e => { if (e.key === "f" || e.key === "F") fullscreen(); });
+// ?loop=N redraws the piece from the bare field every N seconds (used on the website)
+{ const loopS = +new URLSearchParams(location.search).get("loop"); if (loopS >= 10) setInterval(start, loopS * 1000); }
 let idleTimer = 0;
 addEventListener("mousemove", () => { document.body.classList.remove("idle");
   clearTimeout(idleTimer); idleTimer = setTimeout(() => document.body.classList.add("idle"), 3000); });
