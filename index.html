@@ -18,6 +18,7 @@
 <body>
 <main>
   <header><img src="media/logo_64.png" alt=""><span>HOLDING<br>PATTERNS</span><a href="https://www.holdingpatterns.xyz/" target="_blank" rel="noopener">Full site ↗</a></header>
+  <nav class="jump-nav" aria-label="Explore this app"><a href="#watch">Watch</a><a href="#about">About</a><a href="#trivia">Trivia</a><a href="#mint">Mint</a><a href="#faq">FAQ</a></nav>
   <section class="hero" aria-labelledby="hero-title">
     <div class="eyebrow">YOUR NEXT DEPARTURE · 01 / 3,235</div>
     <h1 id="hero-title">Find your<br><em>airport.</em></h1>
@@ -44,19 +45,38 @@
     <div class="example-picks" id="example-picks" aria-label="Live airport examples"></div>
     <p class="fine">The airport and runway data are real. The drawn traffic is generated art, not live flight tracking.</p>
   </section>
-  <section class="story" aria-labelledby="story-title">
-    <span class="eyebrow">THE IDEA · 03</span>
+  <section class="story" id="about" aria-labelledby="story-title">
+    <span class="eyebrow">ABOUT THE ART · 03</span>
     <h2 id="story-title">A place you know.<br><em>A pattern you don't.</em></h2>
     <div class="story-grid"><div><b>01 / THE FIELD</b><p>Every piece starts with an airport that has airline service.</p></div><div><b>02 / THE MOVEMENT</b><p>Arrivals, beacons, and holding stacks turn that field into a drawing.</p></div><div><b>03 / THE ART</b><p>Explore the still image and watch the animation draw itself.</p></div></div>
+    <p class="story-outro">A bare airfield becomes a living pattern, one arriving line at a time. The finished piece keeps flying, with a sky that follows the real sun over its airport.</p>
+  </section>
+  <section class="trivia" id="trivia" aria-labelledby="trivia-title">
+    <div class="section-top"><span class="eyebrow">CONTROL TOWER · 04</span><span class="pill">3 QUESTIONS</span></div>
+    <h2 id="trivia-title">Know your<br><em>airports?</em></h2>
+    <p>Take a quick flight through the collection. Every answer comes from a real airport or its Holding Patterns traits.</p>
+    <div class="quiz-card"><div class="quiz-progress" id="quiz-progress">READY FOR TAKEOFF</div><h3 id="quiz-question">Three stops. Three chances to prove you know the skies.</h3><div id="quiz-options" class="quiz-options" role="group" aria-label="Trivia answers"></div><p id="quiz-feedback" role="status"></p><button id="quiz-next" type="button">Start the challenge →</button><button id="quiz-share" type="button" hidden>Cast your score ↗</button></div>
   </section>
   <section class="mint-panel" id="mint" aria-labelledby="mint-title">
-    <span class="eyebrow">FINAL APPROACH · 04</span>
+    <span class="eyebrow">FINAL APPROACH · 05</span>
     <h2 id="mint-title">Your next<br><em>departure.</em></h2>
     <p>One token for each of 3,235 airports on Ethereum. Your airport is assigned at random after mint, so every search here is a preview, not a reservation.</p>
     <div class="mint-state" id="mint-state" role="status">Checking departure board…</div>
     <div class="mint-grid"><div><small>ALLOWLIST · 750 SPOTS</small><strong>0.003 ETH</strong><span>Up to 2 per wallet</span><span>Jan 1 · 11:11 AM ET</span></div><div><small>PUBLIC MINT</small><strong>0.0042 ETH</strong><span>Up to 10 per wallet</span><span>Jan 3 · 1:23 PM ET</span></div></div>
     <p class="mint-note">Public mint is scheduled through Jan 31 at 1:23 PM ET, unless sold out. Check the official site and OpenSea for current eligibility and availability.</p>
     <div class="actions"><a class="primary" id="mint-link" href="https://opensea.io/collection/holding-patterns/overview" target="_blank" rel="noopener">Explore mint on OpenSea ↗</a><a class="secondary" href="https://www.holdingpatterns.xyz/#allowlist" target="_blank" rel="noopener">Join the allowlist ↗</a></div>
+  </section>
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <span class="eyebrow">FLIGHT DESK · 06</span>
+    <h2 id="faq-title">Good to know.</h2>
+    <details><summary>What is Holding Patterns?</summary><p>3,235 pieces of generative art, one for each airport in the collection. Real runways, radio beacons, and nearby airfields set the geometry. Generated arrivals draw the pattern.</p></details>
+    <details><summary>Can I mint a specific airport?</summary><p>No. Airport assignments are random and stay hidden until the reveal after mint. Search here to preview an airport; the search does not reserve it.</p></details>
+    <details><summary>How do I join the allowlist?</summary><p>Use the form on the official website. Connect your wallet and sign a free message; signing sends no transaction. There are 750 spots, and signup is scheduled to close January 3 at 8 AM ET or when full.</p></details>
+    <details><summary>What do I receive?</summary><p>A still image and an animation of your airport. The animation starts with a bare field, draws arriving tracks, and keeps flying. The official site says both are stored on IPFS.</p></details>
+    <details><summary>Are these real flights?</summary><p>No. Airport data comes from OurAirports. Traffic, holding stacks, weather, and flight figures are generated art, not live traffic or navigation guidance.</p></details>
+    <details><summary>What does minting cost?</summary><p>Allowlist: 0.003 ETH each, up to 2 per wallet. Public: 0.0042 ETH each, up to 10 per wallet. Network gas is extra. Check OpenSea for current availability.</p></details>
+    <details><summary>Can I display one on a wall?</summary><p>Yes. The animation can fill a TV, frame, or monitor. Its sky dims at night and warms at dawn with the sun over that airport.</p></details>
+    <a class="faq-link" href="https://www.holdingpatterns.xyz/#faq" target="_blank" rel="noopener">More on the official site ↗</a>
   </section>
   <p class="foot">Holding Patterns · Art inspired by real airfields, imagined traffic, and the joy of arriving somewhere.</p>
 </main>

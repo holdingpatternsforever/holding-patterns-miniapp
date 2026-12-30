@@ -16,4 +16,6 @@ The home screen also contains eight live drawing examples and the mint schedule 
 
 External links use Farcaster's `openUrl` action inside a Mini App and remain ordinary links in a browser. The collection site and OpenSea disallow cross-origin iframe embedding, so the host client controls how those destinations appear.
 
+The About and FAQ sections summarize the official site's collector information. The three-round Control Tower trivia uses the bundled airport data; answers about geography, palette, and runway count are generated in the browser.
+
 For local testing, run `python -m http.server 8000` from this folder and open `http://localhost:8000`.

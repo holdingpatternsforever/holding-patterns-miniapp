@@ -32,7 +32,7 @@ $('query').addEventListener('input',search);
 $('query').addEventListener('keydown',e=>{if(e.key==='Enter'){$('matches').querySelector('button')?.click();e.preventDefault();}});
 $('go').onclick=()=>{const first=$('matches').querySelector('button');if(first)first.click();else search();};
 $('share').onclick=async()=>{if(!selected)return;const text=`I found ${selected[2]} (${selected[1] || selected[0]}) in Holding Patterns ✈️ Find your airport:`;const url=`${location.origin}/api/share?airport=${encodeURIComponent(selected[0])}`;try{if(window.miniapp?.sdk?.actions?.composeCast)await window.miniapp.sdk.actions.composeCast({text,embeds:[url]});else if(navigator.share)await navigator.share({text,url});else await navigator.clipboard.writeText(`${text} ${url}`);}catch{}};
-fetch('data/airports.json').then(r=>{if(!r.ok)throw Error('Airport list unavailable');return r.json();}).then(data=>{airports=data;$('status').textContent=`Search ${data.length.toLocaleString()} airports.`;const code=new URLSearchParams(location.search).get('airport');if(code){const r=data.find(r=>r[0].toUpperCase()===code.toUpperCase()||r[1].toUpperCase()===code.toUpperCase());if(r)select(r);}}).catch(()=>$('status').textContent='Flight board unavailable. Please try again.');
+fetch('data/airports.json').then(r=>{if(!r.ok)throw Error('Airport list unavailable');return r.json();}).then(data=>{airports=data;quizAirports=data.filter(r=>quizCodes.includes(r[0]));$('quiz-next').disabled=false;$('status').textContent=`Search ${data.length.toLocaleString()} airports.`;const code=new URLSearchParams(location.search).get('airport');if(code){const r=data.find(r=>r[0].toUpperCase()===code.toUpperCase()||r[1].toUpperCase()===code.toUpperCase());if(r)select(r);}}).catch(()=>{$('status').textContent='Flight board unavailable. Please try again.';$('quiz-feedback').textContent='Trivia is unavailable while the flight board is offline.';});
 let inFarcaster = false;
 window.addEventListener('load',async()=>{
   const sdk = window.miniapp?.sdk;
@@ -92,3 +92,84 @@ function updateMintBoard() {
 }
 updateMintBoard();
 setInterval(updateMintBoard,60000);
+
+// Three quick questions built from the same airport and trait index as search.
+const quizCodes = ['KJFK','EHAM','VQPR','KSFO','LTFM','SAWH','KBOS','LXGB'];
+let quizAirports = [], quizQuestions = [], quizIndex = 0, quizScore = 0, quizAnswered = false;
+$('quiz-next').disabled = true;
+const shuffle = values => {
+  const copy = [...values];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i],copy[j]] = [copy[j],copy[i]];
+  }
+  return copy;
+};
+function buildQuiz() {
+  const chosen = shuffle(quizAirports).slice(0,3);
+  const countries = [...new Set(quizAirports.map(r=>r[4]))];
+  const palettes = [...new Set(airports.map(r=>r[6]))];
+  return chosen.map((r,i) => {
+    const code = r[1] || r[0];
+    if (i === 0) return {prompt:`Where is ${r[2]} (${code})?`,correct:r[4],options:shuffle([r[4],...shuffle(countries.filter(x=>x!==r[4])).slice(0,3)]),detail:`${code} is in ${r[4]}.`};
+    if (i === 1) return {prompt:`Which palette did ${code} draw?`,correct:r[6],options:shuffle([r[6],...shuffle(palettes.filter(x=>x!==r[6])).slice(0,3)]),detail:`${code} rolled the ${r[6]} palette.`};
+    const count = Number(r[12]);
+    const others = shuffle([1,2,3,4,5,6].filter(x=>x!==count)).slice(0,3);
+    return {prompt:`How many runways shape ${code}?`,correct:String(count),options:shuffle([count,...others].map(String)),detail:`${code} has ${count} runway${count===1?'':'s'} in the collection data.`};
+  });
+}
+function showQuizQuestion() {
+  const q = quizQuestions[quizIndex];
+  quizAnswered = false;
+  $('quiz-progress').textContent = `ROUND ${quizIndex+1} / ${quizQuestions.length} · SCORE ${quizScore}`;
+  $('quiz-question').textContent = q.prompt;
+  $('quiz-feedback').textContent = '';
+  $('quiz-options').replaceChildren();
+  $('quiz-next').hidden = true;
+  for (const option of q.options) {
+    const button = document.createElement('button');
+    button.type = 'button'; button.textContent = option;
+    button.addEventListener('click',() => {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      if (option === q.correct) quizScore++;
+      for (const choice of $('quiz-options').children) {
+        choice.disabled = true;
+        if (choice.textContent === q.correct) choice.classList.add('correct');
+        else if (choice === button) choice.classList.add('wrong');
+      }
+      $('quiz-feedback').textContent = `${option === q.correct ? 'Cleared to land!' : 'Go-around!'} ${q.detail}`;
+      $('quiz-progress').textContent = `ROUND ${quizIndex+1} / ${quizQuestions.length} · SCORE ${quizScore}`;
+      $('quiz-next').textContent = quizIndex === quizQuestions.length-1 ? 'See your score →' : 'Next stop →';
+      $('quiz-next').hidden = false;
+    });
+    $('quiz-options').append(button);
+  }
+}
+$('quiz-next').addEventListener('click',() => {
+  if (!quizQuestions.length || quizIndex >= quizQuestions.length) {
+    if (quizAirports.length < 3) return;
+    quizQuestions = buildQuiz(); quizIndex = 0; quizScore = 0;
+    $('quiz-share').hidden = true;
+    showQuizQuestion();
+    return;
+  }
+  if (!quizAnswered) return;
+  quizIndex++;
+  if (quizIndex < quizQuestions.length) { showQuizQuestion(); return; }
+  $('quiz-progress').textContent = 'FLIGHT COMPLETE';
+  $('quiz-question').textContent = `${quizScore} / ${quizQuestions.length} correct. ${quizScore === quizQuestions.length ? 'Tower approved.' : 'The skies are full of surprises.'}`;
+  $('quiz-options').replaceChildren();
+  $('quiz-feedback').textContent = 'Find your airport next, or take another flight.';
+  $('quiz-next').textContent = 'Play again →';
+  $('quiz-share').hidden = false;
+});
+$('quiz-share').addEventListener('click',async()=>{
+  const text=`I scored ${quizScore}/3 in the Holding Patterns airport challenge. Can you beat my flight? ✈️`;
+  const url='https://holdingpatternz.vercel.app/#trivia';
+  try {
+    if (window.miniapp?.sdk?.actions?.composeCast) await window.miniapp.sdk.actions.composeCast({text,embeds:[url]});
+    else if (navigator.share) await navigator.share({text,url});
+    else await navigator.clipboard.writeText(`${text} ${url}`);
+  } catch {}
+});
