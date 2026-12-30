@@ -2,14 +2,18 @@
   "miniapp": {
     "version": "1",
     "name": "Holding Patterns",
-    "iconUrl": "https://holdingpatternz.vercel.app/media/logo_64.png",
+    "iconUrl": "https://holdingpatternz.vercel.app/media/app_icon_1024.png",
     "homeUrl": "https://holdingpatternz.vercel.app/",
     "imageUrl": "https://holdingpatternz.vercel.app/media/social_card.jpg",
     "buttonTitle": "Find your airport",
-    "splashImageUrl": "https://holdingpatternz.vercel.app/media/logo_64.png",
+    "splashImageUrl": "https://holdingpatternz.vercel.app/media/splash_200.png",
     "splashBackgroundColor": "#070a1f",
     "description": "Find one of 3,235 airports and watch its Holding Pattern.",
     "primaryCategory": "art-creativity",
-    "tags": ["art", "airports", "collectibles"]
+    "tags": [
+      "art",
+      "airports",
+      "collectibles"
+    ]
   }
 }
