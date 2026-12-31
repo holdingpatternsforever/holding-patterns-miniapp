@@ -36,6 +36,10 @@
     <div id="matches" role="listbox" aria-label="Matching airports"></div>
     <p id="status" role="status">Loading flight board…</p>
   </section>
+  <a class="filmcard" id="filmcard" href="https://youtu.be/iKYYFlXSmMY" target="_blank" rel="noopener" aria-label="Watch the full 13-minute film on YouTube">
+    <video id="filmloop" muted loop playsinline autoplay preload="metadata" poster="media/film_loop.jpg"><source src="media/film_loop.mp4" type="video/mp4"></video>
+    <span class="filmcap"><i>▶</i><span><b>49 airports draw themselves</b><small>Watch the full film · 13 min with music</small></span></span>
+  </a>
   <section id="ticket" hidden aria-label="Your airport preview">
     <div class="ticket-top"><span class="mono">BOARDING PASS / HP</span><span class="mono">ONE OF 3,235</span></div>
     <div class="code" id="code"></div><h2 id="name"></h2><p id="place"></p>
@@ -51,7 +55,6 @@
     <div class="showcase-frame"><iframe id="example-frame" src="media/live/KBOS.html" title="Boston airport live generative drawing" loading="lazy"></iframe><span id="example-label">BOS · Boston</span></div>
     <div class="example-picks" id="example-picks" aria-label="Live airport examples"></div>
     <p class="fine">The airport and runway data are real. The drawn traffic is generated art, not live flight tracking.</p>
-    <a class="yt-link" href="https://youtu.be/iKYYFlXSmMY" target="_blank" rel="noopener"><span>▶</span> Watch all 49 draw themselves · 13 min film</a>
   </section>
   <section class="story" id="about" aria-labelledby="story-title">
     <span class="eyebrow">ABOUT THE ART · 03</span>
@@ -134,7 +137,8 @@
   <p class="pf-fine" id="pf-mint"></p>
 </dialog>
 <script>
-document.addEventListener("contextmenu", e => { if (e.target.closest("img, canvas, iframe")) e.preventDefault(); });
+document.addEventListener("contextmenu", e => { if (e.target.closest("img, canvas, iframe, video")) e.preventDefault(); });
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) { const v = document.getElementById("filmloop"); if (v) { v.removeAttribute("autoplay"); v.pause(); } }
 document.addEventListener("dragstart", e => { if (e.target.tagName === "IMG") e.preventDefault(); });
 </script>
 </body>
