@@ -32,6 +32,7 @@
     ],
     "ogTitle": "Holding Patterns",
     "ogDescription": "Find your airport among 3,235 and watch it draw itself. Generative art on Ethereum.",
-    "ogImageUrl": "https://holdingpatternz.vercel.app/media/social_card.jpg"
+    "ogImageUrl": "https://holdingpatternz.vercel.app/media/social_card.jpg",
+    "webhookUrl": "https://www.holdingpatterns.xyz/api/fc-webhook"
   }
 }

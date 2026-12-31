@@ -30,6 +30,31 @@
   }
   window.hpCastAllowlist = () => cast(true);
 
+  // ---- mint-day alerts: adding the app turns on Farcaster notifications; we pass the
+  // details to the site (with a Quick Auth token) so the 11:11 alert can reach you
+  async function register(details) {
+    if (!details || !details.token) return;
+    if (get("hp-alert") === details.token) return;           // already registered on this device
+    try {
+      const { token } = await sdk.quickAuth.getToken();
+      const r = await fetch("https://www.holdingpatterns.xyz/api/fc-webhook?register", { method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: JSON.stringify({ notificationDetails: details }) });
+      if (r.ok) put("hp-alert", details.token);
+    } catch {}
+  }
+  function alertsOn(on) {
+    document.querySelectorAll("[data-alert]").forEach(b => { b.textContent = on ? "Mint-day alert is on ✓" : "Get a mint-day alert"; b.disabled = on; });
+  }
+  async function addApp() {
+    try {
+      const r = await sdk.actions.addMiniApp();
+      if (r && r.notificationDetails) { await register(r.notificationDetails); alertsOn(true); }
+      else alertsOn(false), msgAlert("Added. Turn on notifications for Holding Patterns in Farcaster to get the alert.");
+      $("pf-add").textContent = "Added to your apps ✓"; $("pf-add").disabled = true;
+    } catch { msgAlert("Farcaster didn't add the app. You can try again."); }
+  }
+  function msgAlert(t) { const el = $("alert-note"); if (el) { el.textContent = t; el.hidden = false; } }
+
   function render() {
     const on = !!(me && me.on);
     $("pf-card").classList.toggle("on", on);
@@ -74,6 +99,9 @@
     $("pf-user").textContent = user && user.username ? `@${user.username}` : "";
     $("me-btn").hidden = false;
     if (ctx && ctx.client && ctx.client.added) { $("pf-add").textContent = "Added to your apps ✓"; $("pf-add").disabled = true; }
+    const nd = ctx && ctx.client && ctx.client.notificationDetails;
+    if (nd) { alertsOn(true); register(nd); }
+    document.querySelectorAll("[data-alert]").forEach(b => { b.hidden = false; b.addEventListener("click", addApp); });
     $("pf-still").checked = get("hp-still") === "1";
     check();
   });
@@ -91,9 +119,7 @@
     else $("pf-home").setCustomValidity("Airport not found"), $("pf-home").reportValidity(), setTimeout(() => $("pf-home").setCustomValidity(""), 1500);
   });
   $("pf-still").addEventListener("change", () => put("hp-still", $("pf-still").checked ? "1" : ""));
-  $("pf-add").addEventListener("click", async () => {
-    try { await sdk.actions.addMiniApp(); $("pf-add").textContent = "Added to your apps ✓"; $("pf-add").disabled = true; } catch {}
-  });
+  $("pf-add").addEventListener("click", addApp);
   // after joining, refresh the profile badge
   window.addEventListener("hp:joined", () => { if (sdk) check(); });
 })();

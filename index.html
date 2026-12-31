@@ -68,6 +68,8 @@
     <div class="mint-grid"><div><small>ALLOWLIST · 750 SPOTS</small><strong>0.003 ETH</strong><span>Up to 2 per wallet</span><span>Jan 1 · 11:11 AM ET</span></div><div><small>PUBLIC MINT</small><strong>0.0042 ETH</strong><span>Up to 10 per wallet</span><span>Jan 3 · 1:23 PM ET</span></div></div>
     <p class="mint-note">Public mint is scheduled through Jan 31 at 1:23 PM ET, unless sold out. Check the official site and OpenSea for current eligibility and availability.</p>
     <div class="actions"><a class="primary" id="mint-link" href="https://opensea.io/collection/holding-patterns/overview" target="_blank" rel="noopener">Explore mint on OpenSea ↗</a><a class="secondary" href="#allowlist">Join the allowlist</a></div>
+    <button type="button" class="alert-btn" data-alert hidden>Get a mint-day alert</button>
+    <p class="alert-note" id="alert-note" hidden></p>
   </section>
   <section class="allowlist" id="allowlist" aria-labelledby="al-title">
     <div class="section-top"><span class="eyebrow">CLEARED FOR BOARDING · 06</span><span class="pill">750 SPOTS</span></div>
@@ -97,6 +99,7 @@
       </div>
       <p class="al-msg" id="al-msg" role="status" aria-live="polite"></p>
       <button type="button" class="al-cast" id="al-cast" hidden>Cast that you're on the allowlist ↗</button>
+      <button type="button" class="alert-btn" data-alert hidden>Get a mint-day alert</button>
     </div>
   </section>
   <section class="faq" id="faq" aria-labelledby="faq-title">
@@ -122,6 +125,7 @@
   <div class="pf-row"><input id="pf-home" maxlength="4" placeholder="BOS" autocomplete="off" autocapitalize="characters"><button type="button" class="pf-btn" id="pf-open">Open it</button></div>
   <label class="pf-toggle"><input type="checkbox" id="pf-still"><span>Show still images instead of live drawings (saves data)</span></label>
   <button type="button" class="pf-btn wide" id="pf-add">Add Holding Patterns to my apps</button>
+  <button type="button" class="pf-btn wide" data-alert hidden>Get a mint-day alert</button>
   <p class="pf-fine" id="pf-mint"></p>
 </dialog>
 <script>
