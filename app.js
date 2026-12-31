@@ -100,8 +100,27 @@ function updateMintBoard() {
   const mins = minutes%60;
   $('mint-state').textContent = `${next.text} in ${days ? `${days}d ` : ''}${hours}h ${mins}m`;
 }
-updateMintBoard();
-setInterval(updateMintBoard,60000);
+// A slim bar at the top: a countdown before each stage, and "Mint now" while one is live.
+const OPENSEA = 'https://opensea.io/collection/holding-patterns/overview';
+function updateTopbar() {
+  const now = Date.now(), bar = $('topbar');
+  const live = [{at:phases[0].at,end:phases[1].at,text:'Allowlist mint is live'},{at:phases[1].at,end:phases[2].at,text:'Public mint is live'}].find(p => now >= p.at && now < p.end);
+  const next = phases.slice(0,2).find(p => p.at > now);
+  if (!live && !next) { bar.hidden = true; return; }
+  bar.hidden = false;
+  bar.classList.toggle('live', !!live);
+  if (live) {
+    $('topbar-text').textContent = live.text; $('topbar-cta').textContent = 'Mint now ↗';
+    bar.href = OPENSEA; bar.target = '_blank'; bar.rel = 'noopener';
+  } else {
+    const ms = next.at - now, d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4), sec = Math.floor(ms % 6e4 / 1e3);
+    $('topbar-text').textContent = `${next.text.replace(' opens','')} in ${d ? d + 'd ' : ''}${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(sec).padStart(2,'0')}s`;
+    $('topbar-cta').textContent = 'Details';
+    bar.href = '#mint'; bar.removeAttribute('target');
+  }
+}
+updateMintBoard(); updateTopbar();
+setInterval(updateMintBoard,60000); setInterval(updateTopbar,1000);
 
 // Three quick questions built from the same airport and trait index as search.
 const quizCodes = ['KJFK','EHAM','VQPR','KSFO','LTFM','SAWH','KBOS','LXGB'];
