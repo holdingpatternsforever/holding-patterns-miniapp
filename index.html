@@ -36,10 +36,13 @@
     <div id="matches" role="listbox" aria-label="Matching airports"></div>
     <p id="status" role="status">Loading flight board…</p>
   </section>
-  <a class="filmcard" id="filmcard" href="https://youtu.be/iKYYFlXSmMY" target="_blank" rel="noopener" aria-label="Watch the full 13-minute film on YouTube">
-    <video id="filmloop" muted loop playsinline autoplay preload="metadata" poster="media/film_loop.jpg"><source src="media/film_loop.mp4" type="video/mp4"></video>
-    <span class="filmcap"><i>▶</i><span><b>49 airports draw themselves</b><small>Watch the full film · 13 min with music</small></span></span>
-  </a>
+  <div class="filmtv">
+    <div class="filmcard" id="filmcard" data-id="iKYYFlXSmMY">
+      <video id="filmloop" muted loop playsinline autoplay preload="metadata" poster="media/film_loop.jpg"><source src="media/film_loop.mp4" type="video/mp4"></video>
+      <button type="button" class="filmcap" id="filmplay" aria-label="Play the full 13-minute film with sound"><i>▶</i><span><b>49 airports draw themselves</b><small>Tap for sound · full film, 13 min</small></span></button>
+    </div>
+    <div class="filmbase"><span class="led"></span><span>CHANNEL 3235</span><a href="https://youtu.be/iKYYFlXSmMY" target="_blank" rel="noopener">Open on YouTube ↗</a></div>
+  </div>
   <section id="ticket" hidden aria-label="Your airport preview">
     <div class="ticket-top"><span class="mono">BOARDING PASS / HP</span><span class="mono">ONE OF 3,235</span></div>
     <div class="code" id="code"></div><h2 id="name"></h2><p id="place"></p>
@@ -138,6 +141,12 @@
 </dialog>
 <script>
 document.addEventListener("contextmenu", e => { if (e.target.closest("img, canvas, iframe, video")) e.preventDefault(); });
+document.getElementById("filmplay")?.addEventListener("click", () => {
+  const box = document.getElementById("filmcard"), f = document.createElement("iframe");
+  f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.id}?autoplay=1&rel=0&playsinline=1`;
+  f.title = "Holding Patterns film"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+  box.replaceChildren(f); box.classList.add("on");
+});
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) { const v = document.getElementById("filmloop"); if (v) { v.removeAttribute("autoplay"); v.pause(); } }
 document.addEventListener("dragstart", e => { if (e.target.tagName === "IMG") e.preventDefault(); });
 </script>
