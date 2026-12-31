@@ -50,11 +50,17 @@
 
   const short = a => a.slice(0, 6) + "…" + a.slice(-4);
   const reasonLen = () => $("al-reason").value.trim().length;
+  const reasonIssue = t => { t = t.trim(); const w = t.split(/\s+/).filter(x => /[\p{L}\p{N}]/u.test(x));
+    if (t.length < 100) return `${t.length} of 100 characters`;
+    if (w.length < 12) return `${t.length.toLocaleString()} characters · ${w.length} of 12 words`;
+    if (new Set(w.map(x => x.toLowerCase())).size < 8) return "Try a few different words, not the same ones repeated";
+    if (/https?:\/\/|www\./i.test(t)) return "Please leave links out";
+    return ""; };
   const airportOk = () => /^[A-Za-z0-9]{3,4}$/.test($("al-airport").value.trim());
-  const ready = () => { $("al-join").disabled = !(account && airportOk() && reasonLen() >= 100); };
+  const ready = () => { $("al-join").disabled = !(account && airportOk() && !reasonIssue($("al-reason").value)); };
   $("al-reason").addEventListener("input", () => {
     const n = reasonLen();
-    $("al-count").textContent = n < 100 ? `${n} of 100 characters` : `${n.toLocaleString()} of 1,000 characters`;
+    $("al-count").textContent = reasonIssue($("al-reason").value) || `${n.toLocaleString()} of 1,000 characters ✓`;
     ready();
   });
   $("al-airport").addEventListener("input", ready);
@@ -109,7 +115,7 @@
     $("al-join").disabled = true;
     try {
       if (!airportOk()) throw new Error("Please enter your home airport code, for example BOS.");
-      if (reasonLen() < 100) throw new Error("Please write at least 100 characters about why you want to mint.");
+      if (reasonIssue($("al-reason").value)) throw new Error("Please finish your answer: " + reasonIssue($("al-reason").value) + ".");
       msg("Confirming your Farcaster account…");
       const { token } = await sdk.quickAuth.getToken();
       if (!pending || Date.now() - pending.at > 25 * 60 * 1000) await getNonce();

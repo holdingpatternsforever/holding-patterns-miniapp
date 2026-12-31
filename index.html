@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="robots" content="index, follow, noai, noimageai">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#070a1f">
   <title>Find your airport · Holding Patterns</title>
@@ -110,5 +111,9 @@
   </section>
   <p class="foot">Holding Patterns · Art inspired by real airfields, imagined traffic, and the joy of arriving somewhere.</p>
 </main>
+<script>
+document.addEventListener("contextmenu", e => { if (e.target.closest("img, canvas, iframe")) e.preventDefault(); });
+document.addEventListener("dragstart", e => { if (e.target.tagName === "IMG") e.preventDefault(); });
+</script>
 </body>
 </html>

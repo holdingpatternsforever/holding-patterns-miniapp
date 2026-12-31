@@ -25,3 +25,4 @@ main{max-width:680px}header{margin-bottom:36px}.hero{padding-bottom:18px}.hero-s
 .al-hint,.al-fine{color:#aabde6;font-size:12.5px;line-height:1.5;margin:10px 0 0}.al-fine a{color:#d6e4ff}.al-link{background:none;border:0;padding:0;color:#ffe14d;text-decoration:underline;font:inherit}
 .al-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.al-msg{min-height:20px;margin:12px 0 0;font-weight:700;font-size:14px}.al-msg.ok{color:#7cff6b}.al-msg.err{color:#ffb3c0}
 body.minting .mint-state{background:#0f3a12;color:#7cff6b}body.minting #mint-link{font-size:17px;padding:17px}
+img,canvas,iframe{-webkit-user-drag:none;-webkit-touch-callout:none}
