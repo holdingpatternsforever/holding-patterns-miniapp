@@ -53,32 +53,35 @@
     if (!el && btn) { el = document.createElement("p"); el.className = "alert-note"; btn.after(el); }
     if (el) { el.textContent = t; el.hidden = false; }
   }
+  // never leave a button stuck: each Farcaster step gets a time limit
+  const within = (p, ms, step) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(Object.assign(new Error(step), { timeout: step })), ms))]);
   const OFF = "Notifications are off for Holding Patterns. In Farcaster, open the app's menu (⋯), turn on notifications, then reopen the app.";
   async function addApp(e) {
     const btn = e && e.currentTarget;
     if (btn) { btn.disabled = true; btn.textContent = "One moment…"; }
     try {
       // already added? use what Farcaster already gave us
-      const ctx = await sdk.context.catch(() => null);
+      const ctx = await within(Promise.resolve(sdk.context), 4000, "reading the app state").catch(() => null);
       let nd = ctx && ctx.client && ctx.client.notificationDetails;
       if (!nd && !(ctx && ctx.client && ctx.client.added)) {
-        const r = await sdk.actions.addMiniApp();
+        const r = await within(sdk.actions.addMiniApp(), 25000, "the Add app prompt");
         nd = r && r.notificationDetails;
         $("pf-add").textContent = "Added to your apps ✓"; $("pf-add").disabled = true;
       }
       if (!nd) { alertsOn(false); note(btn, OFF); return; }
-      const ok = await register(nd);
+      const ok = await within(register(nd), 15000, "saving the alert").catch(e => `Timed out while ${e.timeout || "saving"}. Please try again.`);
       if (ok === true) { alertsOn(true); note(btn, "You'll get a Farcaster notification when the mint goes live."); }
       else { alertsOn(false); note(btn, "Couldn't save your alert. " + (ok || "Please try again in a minute.")); }
     } catch (err) {
       alertsOn(false);
+      if (err && err.timeout) { note(btn, `Farcaster didn't answer (${err.timeout}). Close the mini app fully, reopen it, and tap again. If it still sticks, turn on notifications from the app's ⋯ menu instead.`); return; }
       const m = String(err && (err.name || err.message || err));
       note(btn, /reject/i.test(m) ? "You closed the Farcaster prompt. Tap again and choose Add to get the alert."
         : /domain|manifest/i.test(m) ? "Farcaster couldn't add the app from here. Try in the Farcaster phone app."
         : `Farcaster didn't add the app (${m.slice(0, 60)}). Please tell us what this says.`);
     } finally {
       if (btn && btn.id === "pf-add") {
-        const ctx = await sdk.context.catch(() => null);
+        const ctx = await within(Promise.resolve(sdk.context), 3000, "x").catch(() => null);
         const added = !!(ctx && ctx.client && ctx.client.added) || btn.textContent === "Added to your apps ✓";
         btn.textContent = added ? "Added to your apps ✓" : "Add Holding Patterns to my apps"; btn.disabled = added;
       }
