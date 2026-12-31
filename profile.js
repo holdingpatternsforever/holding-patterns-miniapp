@@ -33,15 +33,16 @@
   // ---- mint-day alerts: adding the app turns on Farcaster notifications; we pass the
   // details to the site (with a Quick Auth token) so the 11:11 alert can reach you
   async function register(details) {
-    if (!details || !details.token) return false;
+    if (!details || !details.token) return "Farcaster didn't give an alert address.";
     try { if (sessionStorage.getItem("hp-alert") === details.token) return true; } catch {}
     try {
       const { token } = await sdk.quickAuth.getToken();
       const r = await fetch("https://www.holdingpatterns.xyz/api/fc-webhook?register", { method: "POST",
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: JSON.stringify({ notificationDetails: details }) });
       if (r.ok) { try { sessionStorage.setItem("hp-alert", details.token); } catch {} return true; }
-    } catch {}
-    return false;
+      const j = await r.json().catch(() => ({}));
+      return j.error || `The site said ${r.status}.`;
+    } catch (e) { return "Couldn't reach the site: " + (e && e.message ? e.message : "network error"); }
   }
   function alertsOn(on) {
     document.querySelectorAll("[data-alert]").forEach(b => { b.textContent = on ? "Mint-day alert is on ✓" : "Get a mint-day alert"; b.disabled = on; });
@@ -66,14 +67,15 @@
         $("pf-add").textContent = "Added to your apps ✓"; $("pf-add").disabled = true;
       }
       if (!nd) { alertsOn(false); note(btn, OFF); return; }
-      if (await register(nd)) { alertsOn(true); note(btn, "You'll get a Farcaster notification when the mint goes live."); }
-      else { alertsOn(false); note(btn, "Couldn't save your alert just now. Please try again in a minute."); }
+      const ok = await register(nd);
+      if (ok === true) { alertsOn(true); note(btn, "You'll get a Farcaster notification when the mint goes live."); }
+      else { alertsOn(false); note(btn, "Couldn't save your alert. " + (ok || "Please try again in a minute.")); }
     } catch (err) {
       alertsOn(false);
       const m = String(err && (err.name || err.message || err));
       note(btn, /reject/i.test(m) ? "You closed the Farcaster prompt. Tap again and choose Add to get the alert."
         : /domain|manifest/i.test(m) ? "Farcaster couldn't add the app from here. Try in the Farcaster phone app."
-        : "Farcaster didn't add the app. Try again, or use the Farcaster phone app.");
+        : `Farcaster didn't add the app (${m.slice(0, 60)}). Please tell us what this says.`);
     } finally {
       if (btn && btn.id === "pf-add") {
         const ctx = await sdk.context.catch(() => null);
