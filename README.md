@@ -27,3 +27,7 @@ The mini app has its own allowlist form (`allowlist.js`) that writes to the same
 Inside Farcaster, people sign with their Farcaster wallet, and a Quick Auth token (`sdk.quickAuth.getToken()`, issued for `holdingpatternz.vercel.app`) proves their Farcaster account, so each account joins once. Their Farcaster username fills the handle. Anyone who wants to use a different wallet, such as the one they mint with on OpenSea, can open the website's form, which gets their handle filled in. Outside Farcaster the section points to the website.
 
 If the mini app moves to another domain, add it to `ALLOWLIST_ORIGINS` (with `https://`) and `ALLOWLIST_FC_DOMAINS` (without) in the website's Vercel settings.
+
+## Profile and settings
+
+Inside Farcaster, the round picture at the top right opens your profile: your Farcaster picture and name, whether you're on the allowlist (checked with a Quick Auth token against `https://www.holdingpatterns.xyz/api/allowlist?me`), a button to cast about it any time, and settings kept on your device: home airport, still images instead of live drawings, and adding the app to your Farcaster apps.

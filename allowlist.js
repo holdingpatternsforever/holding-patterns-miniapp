@@ -78,6 +78,7 @@
   };
   $("al-other").addEventListener("click", openSite);
   $("al-web").addEventListener("click", openSite);
+  $("al-cast").addEventListener("click", () => window.hpCastAllowlist && window.hpCastAllowlist());
 
   function showStatus(st) {
     $("al-spots").textContent = st.open ? `${st.count.toLocaleString()} of ${st.cap.toLocaleString()} spots taken` : `The allowlist is closed (${st.count.toLocaleString()} of ${st.cap.toLocaleString()} spots taken).`;
@@ -159,6 +160,8 @@
       showStatus(j);
       msg(j.already ? (j.error || "This wallet is already on the allowlist.") : "You're on the allowlist. The allowlist mint opens Friday, January 1 at 11:11 AM ET on OpenSea.", "ok");
       if (!j.already) $("al-form").querySelectorAll("input,textarea,button").forEach(el => { if (el.id !== "al-other") el.disabled = true; });
+      $("al-cast").hidden = false;
+      window.dispatchEvent(new Event("hp:joined"));
     } catch (e) {
       msg(e && e.message ? e.message : "Something went wrong. Please try again.", "err");
       ready();

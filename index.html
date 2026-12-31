@@ -16,10 +16,11 @@
   <script src="https://cdn.jsdelivr.net/npm/@farcaster/miniapp-sdk/dist/index.min.js" defer></script>
   <script src="app.js" defer></script>
   <script src="allowlist.js" defer></script>
+  <script src="profile.js" defer></script>
 </head>
 <body>
 <main>
-  <header><img src="media/logo_64.png" alt=""><span>HOLDING<br>PATTERNS</span><a href="https://www.holdingpatterns.xyz/" target="_blank" rel="noopener">Full site ↗</a></header>
+  <header><img src="media/logo_64.png" alt=""><span>HOLDING<br>PATTERNS</span><a href="https://www.holdingpatterns.xyz/" target="_blank" rel="noopener">Full site ↗</a><button type="button" class="me-btn" id="me-btn" hidden aria-label="Your profile and settings"><img id="me-pfp" alt=""><i id="me-dot" hidden></i></button></header>
   <nav class="jump-nav" aria-label="Explore this app"><a href="#allowlist">Allowlist</a><a href="#watch">Watch</a><a href="#about">About</a><a href="#trivia">Trivia</a><a href="#mint">Mint</a><a href="#faq">FAQ</a></nav>
   <section class="hero" aria-labelledby="hero-title">
     <div class="eyebrow">YOUR NEXT DEPARTURE · 01 / 3,235</div>
@@ -95,6 +96,7 @@
         <button type="button" class="al-btn" id="al-web">Join on the website</button>
       </div>
       <p class="al-msg" id="al-msg" role="status" aria-live="polite"></p>
+      <button type="button" class="al-cast" id="al-cast" hidden>Cast that you're on the allowlist ↗</button>
     </div>
   </section>
   <section class="faq" id="faq" aria-labelledby="faq-title">
@@ -111,6 +113,17 @@
   </section>
   <p class="foot">Holding Patterns · Art inspired by real airfields, imagined traffic, and the joy of arriving somewhere.</p>
 </main>
+<dialog id="profile" class="profile" aria-labelledby="pf-name">
+  <div class="pf-head"><img id="pf-pfp" class="pf-pfp" alt=""><div class="pf-who"><b id="pf-name">Your profile</b><span id="pf-user"></span></div><button type="button" class="pf-x" id="pf-close" aria-label="Close">&times;</button></div>
+  <div class="pf-card" id="pf-card"><span class="mono">ALLOWLIST</span><p id="pf-status">Checking…</p></div>
+  <div class="pf-actions"><button type="button" class="pf-btn primary" id="pf-cast">Cast it ↗</button><button type="button" class="pf-btn" id="pf-join" hidden>Join the allowlist</button></div>
+  <h3 class="pf-h">Settings</h3>
+  <label class="pf-label" for="pf-home">Home airport</label>
+  <div class="pf-row"><input id="pf-home" maxlength="4" placeholder="BOS" autocomplete="off" autocapitalize="characters"><button type="button" class="pf-btn" id="pf-open">Open it</button></div>
+  <label class="pf-toggle"><input type="checkbox" id="pf-still"><span>Show still images instead of live drawings (saves data)</span></label>
+  <button type="button" class="pf-btn wide" id="pf-add">Add Holding Patterns to my apps</button>
+  <p class="pf-fine" id="pf-mint"></p>
+</dialog>
 <script>
 document.addEventListener("contextmenu", e => { if (e.target.closest("img, canvas, iframe")) e.preventDefault(); });
 document.addEventListener("dragstart", e => { if (e.target.tagName === "IMG") e.preventDefault(); });

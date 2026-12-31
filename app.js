@@ -13,7 +13,7 @@ function select(r) {
   $('name').textContent = r[2];
   $('place').textContent = [r[3],r[4]].filter(Boolean).join(', ');
   $('sky').textContent = r[8]; $('palette').textContent = r[6]; $('runways').textContent = r[12];
-  const isLive = live.has(r[0]);
+  const isLive = live.has(r[0]) && localStorage.getItem('hp-still') !== '1';
   $('animation').hidden = !isLive; $('still').hidden = isLive;
   $('animation').src = isLive ? `media/live/${encodeURIComponent(r[0])}.html` : 'about:blank';
   $('still').src = isLive ? '' : `https://www.holdingpatterns.xyz/previews/${encodeURIComponent(r[0])}.jpg`;
@@ -183,3 +183,11 @@ $('quiz-share').addEventListener('click',async()=>{
     else await navigator.clipboard.writeText(`${text} ${url}`);
   } catch {}
 });
+
+// used by the profile: open an airport by its ICAO or IATA code
+window.hpOpenAirport = code => {
+  const c = String(code || '').trim().toUpperCase();
+  const r = airports.find(x => x[0] === c) || airports.find(x => x[1] === c);
+  if (r) { select(r); return true; }
+  return false;
+};
