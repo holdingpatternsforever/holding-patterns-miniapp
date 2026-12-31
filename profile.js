@@ -33,26 +33,54 @@
   // ---- mint-day alerts: adding the app turns on Farcaster notifications; we pass the
   // details to the site (with a Quick Auth token) so the 11:11 alert can reach you
   async function register(details) {
-    if (!details || !details.token) return;
-    // once per app open: if the site lost the entry (or Farcaster changed the token), this puts it back
-    try { if (sessionStorage.getItem("hp-alert") === details.token) return; } catch {}
+    if (!details || !details.token) return false;
+    try { if (sessionStorage.getItem("hp-alert") === details.token) return true; } catch {}
     try {
       const { token } = await sdk.quickAuth.getToken();
       const r = await fetch("https://www.holdingpatterns.xyz/api/fc-webhook?register", { method: "POST",
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: JSON.stringify({ notificationDetails: details }) });
-      if (r.ok) { try { sessionStorage.setItem("hp-alert", details.token); } catch {} }
+      if (r.ok) { try { sessionStorage.setItem("hp-alert", details.token); } catch {} return true; }
     } catch {}
+    return false;
   }
   function alertsOn(on) {
     document.querySelectorAll("[data-alert]").forEach(b => { b.textContent = on ? "Mint-day alert is on ✓" : "Get a mint-day alert"; b.disabled = on; });
   }
-  async function addApp() {
+  // a short note right under the button that was pressed
+  function note(btn, t) {
+    let el = btn && btn.nextElementSibling && btn.nextElementSibling.classList.contains("alert-note") ? btn.nextElementSibling : null;
+    if (!el && btn) { el = document.createElement("p"); el.className = "alert-note"; btn.after(el); }
+    if (el) { el.textContent = t; el.hidden = false; }
+  }
+  const OFF = "Notifications are off for Holding Patterns. In Farcaster, open the app's menu (⋯), turn on notifications, then reopen the app.";
+  async function addApp(e) {
+    const btn = e && e.currentTarget;
+    if (btn) { btn.disabled = true; btn.textContent = "One moment…"; }
     try {
-      const r = await sdk.actions.addMiniApp();
-      if (r && r.notificationDetails) { await register(r.notificationDetails); alertsOn(true); }
-      else alertsOn(false), msgAlert("Added. Turn on notifications for Holding Patterns in Farcaster to get the alert.");
-      $("pf-add").textContent = "Added to your apps ✓"; $("pf-add").disabled = true;
-    } catch { msgAlert("Farcaster didn't add the app. You can try again."); }
+      // already added? use what Farcaster already gave us
+      const ctx = await sdk.context.catch(() => null);
+      let nd = ctx && ctx.client && ctx.client.notificationDetails;
+      if (!nd && !(ctx && ctx.client && ctx.client.added)) {
+        const r = await sdk.actions.addMiniApp();
+        nd = r && r.notificationDetails;
+        $("pf-add").textContent = "Added to your apps ✓"; $("pf-add").disabled = true;
+      }
+      if (!nd) { alertsOn(false); note(btn, OFF); return; }
+      if (await register(nd)) { alertsOn(true); note(btn, "You'll get a Farcaster notification when the mint goes live."); }
+      else { alertsOn(false); note(btn, "Couldn't save your alert just now. Please try again in a minute."); }
+    } catch (err) {
+      alertsOn(false);
+      const m = String(err && (err.name || err.message || err));
+      note(btn, /reject/i.test(m) ? "You closed the Farcaster prompt. Tap again and choose Add to get the alert."
+        : /domain|manifest/i.test(m) ? "Farcaster couldn't add the app from here. Try in the Farcaster phone app."
+        : "Farcaster didn't add the app. Try again, or use the Farcaster phone app.");
+    } finally {
+      if (btn && btn.id === "pf-add") {
+        const ctx = await sdk.context.catch(() => null);
+        const added = !!(ctx && ctx.client && ctx.client.added) || btn.textContent === "Added to your apps ✓";
+        btn.textContent = added ? "Added to your apps ✓" : "Add Holding Patterns to my apps"; btn.disabled = added;
+      }
+    }
   }
   function msgAlert(t) { const el = $("alert-note"); if (el) { el.textContent = t; el.hidden = false; } }
 
