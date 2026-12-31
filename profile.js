@@ -34,12 +34,13 @@
   // details to the site (with a Quick Auth token) so the 11:11 alert can reach you
   async function register(details) {
     if (!details || !details.token) return;
-    if (get("hp-alert") === details.token) return;           // already registered on this device
+    // once per app open: if the site lost the entry (or Farcaster changed the token), this puts it back
+    try { if (sessionStorage.getItem("hp-alert") === details.token) return; } catch {}
     try {
       const { token } = await sdk.quickAuth.getToken();
       const r = await fetch("https://www.holdingpatterns.xyz/api/fc-webhook?register", { method: "POST",
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: JSON.stringify({ notificationDetails: details }) });
-      if (r.ok) put("hp-alert", details.token);
+      if (r.ok) { try { sessionStorage.setItem("hp-alert", details.token); } catch {} }
     } catch {}
   }
   function alertsOn(on) {
