@@ -77,9 +77,9 @@ for (const [ident,label] of Object.entries(exampleNames)) {
 
 // Times are published on the official collection website. Availability still comes from OpenSea.
 const phases = [
-  {at:Date.parse('2027-01-01T16:11:00Z'),text:'Allowlist mint opens'},
-  {at:Date.parse('2027-01-03T18:23:00Z'),text:'Public mint opens'},
-  {at:Date.parse('2027-01-31T18:23:00Z'),text:'Scheduled public mint closes'}
+  {at:Date.parse('2027-01-15T16:11:00Z'),text:'Allowlist mint opens'},
+  {at:Date.parse('2027-01-19T18:23:00Z'),text:'Public mint opens'},
+  {at:Date.parse('2027-12-22T18:24:00Z'),text:'Scheduled public mint closes'}
 ];
 function updateMintBoard() {
   const now = Date.now();

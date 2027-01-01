@@ -11,8 +11,8 @@
   const PH = "media/logo_64.png";
 
   function mintLine() {
-    const now = Date.now(), al = Date.parse("2027-01-01T16:11:00Z"), pub = Date.parse("2027-01-03T18:23:00Z"), end = Date.parse("2027-01-31T18:23:00Z");
-    if (now < al) return "Allowlist mint opens Fri Jan 1 at 11:11 AM ET";
+    const now = Date.now(), al = Date.parse("2027-01-15T16:11:00Z"), pub = Date.parse("2027-01-19T18:23:00Z"), end = Date.parse("2027-12-22T18:24:00Z");
+    if (now < al) return "Allowlist mint opens Fri Jan 15 at 11:11 AM ET";
     if (now < pub) return "Allowlist mint is live now";
     if (now < end) return "Public mint is live now";
     return "Find yours on OpenSea";
@@ -94,12 +94,12 @@
     $("pf-card").classList.toggle("on", on);
     $("me-dot").hidden = !on;
     if (!me) $("pf-status").textContent = "Couldn't check right now. Open this again in a moment.";
-    else if (on) $("pf-status").textContent = `You're on the allowlist${me.wallet ? ` with ${short(me.wallet)}` : ""}. You can mint up to 2 at 0.003 ETH. ${mintLine()}.`;
+    else if (on) $("pf-status").textContent = `You're on the allowlist${me.wallet ? ` with ${short(me.wallet)}` : ""}. You can mint up to 2 at 0.0003 ETH. ${mintLine()}.`;
     else if (me.open) $("pf-status").textContent = "You're not on the allowlist yet. It's free to join and takes a minute.";
     else $("pf-status").textContent = "You're not on the allowlist, and sign-up has closed. The public mint is open to everyone.";
     $("pf-cast").textContent = on ? "Cast that you're on the allowlist ↗" : "Cast Holding Patterns ↗";
     $("pf-join").hidden = on || !(me && me.open);
-    $("pf-mint").textContent = "Allowlist mint Fri Jan 1, 11:11 AM ET (0.003 ETH, 2 per wallet). Public mint Sun Jan 3, 1:23 PM ET to Jan 31 (0.0042 ETH). Mint on OpenSea.";
+    $("pf-mint").textContent = "Allowlist mint Fri Jan 15, 11:11 AM ET (0.0003 ETH, 2 per wallet). Public mint Tue Jan 19, 1:23 PM ET to Dec 22, 2027 (0.00042 ETH). Mint on OpenSea.";
     if (!$("pf-home").value) $("pf-home").value = home().toUpperCase();
     // already on the list: the sign-up section says so and offers the cast instead of the form
     if (on && $("al-form")) {

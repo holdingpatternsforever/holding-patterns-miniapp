@@ -158,7 +158,7 @@
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || "Please try again.");
       showStatus(j);
-      msg(j.already ? (j.error || "This wallet is already on the allowlist.") : "You're on the allowlist. The allowlist mint opens Friday, January 1 at 11:11 AM ET on OpenSea.", "ok");
+      msg(j.already ? (j.error || "This wallet is already on the allowlist.") : "You're on the allowlist. The allowlist mint opens Friday, January 15 at 11:11 AM ET on OpenSea.", "ok");
       if (!j.already) $("al-form").querySelectorAll("input,textarea,button").forEach(el => { if (el.id !== "al-other") el.disabled = true; });
       $("al-cast").hidden = false;
       window.dispatchEvent(new Event("hp:joined"));
